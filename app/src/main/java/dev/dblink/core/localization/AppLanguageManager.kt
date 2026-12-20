@@ -10,6 +10,7 @@ object AppLanguageManager {
     const val LANGUAGE_SYSTEM = "system"
     const val LANGUAGE_ENGLISH = "en"
     const val LANGUAGE_KOREAN = "ko"
+    const val LANGUAGE_CHINESE = "zh-CN"
 
     private const val PREFS_NAME = "app_language_prefs"
     private const val KEY_LANGUAGE = "selected_language"
@@ -17,22 +18,22 @@ object AppLanguageManager {
     fun selectedLanguageTag(context: Context): String {
         val stored = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .getString(KEY_LANGUAGE, null)
-            ?.takeIf { it == LANGUAGE_ENGLISH || it == LANGUAGE_KOREAN }
+            ?.takeIf { it == LANGUAGE_ENGLISH || it == LANGUAGE_KOREAN || it == LANGUAGE_CHINESE }
         return stored ?: LANGUAGE_SYSTEM
     }
 
     fun currentLanguageTag(context: Context): String {
         val stored = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .getString(KEY_LANGUAGE, null)
-            ?.takeIf { it == LANGUAGE_ENGLISH || it == LANGUAGE_KOREAN }
+            ?.takeIf { it == LANGUAGE_ENGLISH || it == LANGUAGE_KOREAN || it == LANGUAGE_CHINESE }
         if (stored != null) {
             return stored
         }
         val systemTag = Resources.getSystem().configuration.locales[0]?.language
-        return if (systemTag.equals(LANGUAGE_KOREAN, ignoreCase = true)) {
-            LANGUAGE_KOREAN
-        } else {
-            LANGUAGE_ENGLISH
+        return when {
+            systemTag.equals(LANGUAGE_KOREAN, ignoreCase = true) -> LANGUAGE_KOREAN
+            systemTag.equals("zh", ignoreCase = true) -> LANGUAGE_CHINESE
+            else -> LANGUAGE_ENGLISH
         }
     }
 

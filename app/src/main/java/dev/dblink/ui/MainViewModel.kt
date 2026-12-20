@@ -4535,7 +4535,8 @@ class MainViewModel(
     fun setAppLanguage(languageTag: String) {
         if (languageTag != AppLanguageManager.LANGUAGE_SYSTEM &&
             languageTag != AppLanguageManager.LANGUAGE_ENGLISH &&
-            languageTag != AppLanguageManager.LANGUAGE_KOREAN
+            languageTag != AppLanguageManager.LANGUAGE_KOREAN &&
+            languageTag != AppLanguageManager.LANGUAGE_CHINESE
         ) {
             return
         }

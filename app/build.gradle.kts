@@ -208,7 +208,7 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en", "ko")
+        localeFilters += listOf("en", "ko", "zh")
     }
 
     bundle {
