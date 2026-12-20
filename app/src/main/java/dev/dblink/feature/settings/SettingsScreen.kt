@@ -312,6 +312,13 @@ fun SettingsScreen(
                         ) {
                             onSelectLanguage(AppLanguageManager.LANGUAGE_KOREAN)
                         }
+                        LanguageButton(
+                            modifier = Modifier.weight(1f),
+                            selected = selectedLanguageTag == AppLanguageManager.LANGUAGE_CHINESE,
+                            label = stringResource(R.string.settings_language_chinese),
+                        ) {
+                            onSelectLanguage(AppLanguageManager.LANGUAGE_CHINESE)
+                        }
                     }
 
                     OutlinedButton(
